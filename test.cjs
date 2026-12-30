@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');const C=require('./core.js');
+const row=(uid,artist,track,rid,duration)=>({uid,artist,track,rid,duration,medium:'CD',type:'Audio',source:'SYN-1',category:'Music'});
+const a=row('a','Juniper Collective','Violet Horizon','DEMO-000001',184);
+const b=row('b',' juniper  collective ','VIOLET HORIZON','demo-000001',185);
+assert.equal(C.normalize(b).rid,'DEMO-000001');assert.equal(C.key('Été  --  Nuit'),'ete nuit');assert.deepEqual(C.issues(a),[]);
+assert.deepEqual(C.issues(row('x','','','BAD',0)),['Missing artist','Missing title','Invalid demo recording ID','Invalid duration']);
+assert.equal(C.match(a,b).reason,'Exact recording ID');
+assert.equal(C.match(a,{...b,rid:'DEMO-000002'}).reason,'Exact normalized metadata');
+const p=row('p','Mosaic Arbor','Evening Glass','DEMO-000003',212),q=row('q','Mosaic Arbour','Evening Glazs','DEMO-000004',214);
+assert.equal(C.match(p,q).reason,'Fuzzy metadata + duration');assert.equal(C.match(p,{...q,duration:230}),null);
+assert.equal(C.pairs([a,b,p,q]).length,2);assert.ok(C.csv([{...a,artist:'=test'}]).includes('"\'=test"'));
+assert.ok(C.csv([a]).includes('quality_flags'));console.log('11 assertions passed: normalization, validation, exact/fuzzy matching, rejected duration mismatch, pair count and CSV formula protection');
