@@ -3,4 +3,4 @@ Repertoire annotation and metadata quality portfolio demo. Fictional media metad
 
 
 ## Live demo
-https://repertoire-desk.centeredmug64.chatgpt.site/
+https://nobuty.github.io/repertoire-desk/
